@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07090f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="VENTRIX">
+  <meta name="description" content="VENTRIX — Assistente virtual pessoal modular com IA centralizada, memória, carteira, hábitos, agenda, tarefas, lembretes, metas, anotações, voz, arquivos e automações.">
+  <title>VENTRIX — Assistente Virtual Pessoal</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M7 8L16 24L25 8" stroke="url(#ventrixGrad)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="16" cy="9.5" r="2.1" fill="#38bdf8"/>
+              <defs>
+                <linearGradient id="ventrixGrad" x1="7" y1="8" x2="25" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#38bdf8"/>
+                  <stop offset="0.55" stop-color="#6366f1"/>
+                  <stop offset="1" stop-color="#22d3ee"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">VENTRIX</span>
+            <span class="brand-sub">Assistente Pessoal</span>
+          </div>
+        </div>
+        <button class="icon-btn mobile-only" id="closeSidebarBtn" aria-label="Fechar menu">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-status-btn" data-nav="settings">
+          <span class="status-dot" id="aiStatusDot"></span>
+          <div class="status-info">
+            <strong id="aiStatusLabel">Motor Local Ativo</strong>
+            <small id="aiStatusSub">Privacidade total no dispositivo</small>
+          </div>
+          <span data-icon="settings"></span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-only" id="openSidebarBtn" aria-label="Abrir menu">
+            <span data-icon="menu"></span>
+          </button>
+          <div class="topbar-title-group">
+            <h1 class="topbar-title" id="topbarTitle">Dashboard</h1>
+            <p class="topbar-subtitle" id="topbarSubtitle">Resumo em tempo real do seu dia</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="pill-btn desktop-only" data-nav="voice" title="Abrir assistente por voz">
+            <span data-icon="mic"></span>
+            <span>Voz</span>
+          </button>
+          <button class="pill-btn accent" data-nav="chat" title="Conversar com o VENTRIX">
+            <span data-icon="sparkles"></span>
+            <span class="desktop-only">Chatbot</span>
+          </button>
+          <button class="icon-btn" id="installPwaBtn" hidden title="Instalar aplicativo">
+            <span data-icon="download"></span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-area" id="mainContent" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Acesso rápido">
+    <button class="bottom-nav-item active" data-nav="dashboard">
+      <span data-icon="layout-dashboard"></span>
+      <span>Início</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="chat">
+      <span data-icon="sparkles"></span>
+      <span>Chat</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="wallet">
+      <span data-icon="wallet"></span>
+      <span>Carteira</span>
+    </button>
+    <button class="bottom-nav-item" data-nav="tasks">
+      <span data-icon="check-square"></span>
+      <span>Tarefas</span>
+    </button>
+    <button class="bottom-nav-item" id="mobileMoreBtn">
+      <span data-icon="grid"></span>
+      <span>Módulos</span>
+    </button>
+  </nav>
+
+  <div class="modal-overlay" id="modalOverlay" hidden aria-modal="true" role="dialog">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <h2 id="modalTitle">Ação</h2>
+        <button class="icon-btn" id="modalCloseBtn" aria-label="Fechar janela">
+          <span data-icon="x"></span>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
